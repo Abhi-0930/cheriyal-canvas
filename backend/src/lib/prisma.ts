@@ -1,4 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Prisma, ActorType } from "../../node_modules/.cheriyal-prisma/index.js";
+
+export { PrismaClient, Prisma, ActorType };
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient;

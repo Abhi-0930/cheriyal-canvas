@@ -1,9 +1,104 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../node_modules/.cheriyal-prisma"
 }
 
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
+}
+
+enum ActorType {
+  ADMIN
+  USER
+  SYSTEM
+}
+
+model Admin {
+  id                  String         @id @default(cuid())
+  email               String         @unique
+  passwordHash        String         @map("password_hash")
+  isActive            Boolean        @default(true) @map("is_active")
+  failedLoginAttempts Int            @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime?      @map("locked_until")
+  lastLoginAt         DateTime?      @map("last_login_at")
+  createdBy           String?        @map("created_by")
+  updatedBy           String?        @map("updated_by")
+  createdAt           DateTime       @default(now()) @map("created_at")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+  sessions            AdminSession[]
+
+  @@map("admins")
+}
+
+model User {
+  id                  String        @id @default(cuid())
+  email               String        @unique
+  passwordHash        String        @map("password_hash")
+  isActive            Boolean       @default(true) @map("is_active")
+  failedLoginAttempts Int           @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime?     @map("locked_until")
+  lastLoginAt         DateTime?     @map("last_login_at")
+  createdBy           String?       @map("created_by")
+  updatedBy           String?       @map("updated_by")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+  sessions            UserSession[]
+
+  @@map("users")
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  adminId   String    @map("admin_id")
+  tokenHash String    @unique @map("token_hash")
+  familyId  String    @map("family_id")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  ipAddress String?   @map("ip_address")
+  userAgent String?   @map("user_agent")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([familyId])
+  @@map("admin_sessions")
+}
+
+model UserSession {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  familyId  String    @map("family_id")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  ipAddress String?   @map("ip_address")
+  userAgent String?   @map("user_agent")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("user_sessions")
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  actorType   ActorType @map("actor_type")
+  actorId     String?   @map("actor_id")
+  action      String
+  targetTable String    @map("target_table")
+  targetId    String?   @map("target_id")
+  ipAddress   String?   @map("ip_address")
+  userAgent   String?   @map("user_agent")
+  metadata    Json?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([actorType, actorId])
+  @@index([targetTable, targetId])
+  @@index([createdAt])
+  @@map("audit_logs")
 }
