@@ -250,12 +250,69 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (loading || !admin) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4">
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface px-8 py-7 shadow-sm">
-          <CheriyalLogo size={56} className="h-14 w-14 animate-pulse" />
-          <p className="font-heading text-xl font-semibold text-ink">
-            Verifying Studio Session
-          </p>
+      <div className="flex min-h-screen bg-canvas">
+        <aside className="hidden w-64 shrink-0 bg-[#3B2118] p-5 lg:flex lg:flex-col lg:justify-between">
+          <div>
+            <div className="flex items-center gap-3 pb-6">
+              <div className="h-10.5 w-10.5 animate-pulse rounded-full bg-white/15" />
+              <div className="space-y-2">
+                <div className="h-3.5 w-28 animate-pulse rounded-md bg-white/20" />
+                <div className="h-2.5 w-18 animate-pulse rounded-md bg-white/10" />
+              </div>
+            </div>
+            <div className="space-y-2.5">
+              <div className="h-10 w-full animate-pulse rounded-xl bg-crimson/55" />
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-10 w-full animate-pulse rounded-xl bg-white/8"
+                />
+              ))}
+            </div>
+          </div>
+          <div className="h-13 w-full animate-pulse rounded-xl bg-white/8" />
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="border-b border-border/70 bg-canvas/90 px-4 py-4 sm:px-7">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+              <div className="space-y-2">
+                <div className="h-6 w-36 animate-pulse rounded-lg bg-parchment" />
+                <div className="h-3.5 w-44 animate-pulse rounded-md bg-parchment/80" />
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 animate-pulse rounded-full bg-parchment" />
+                <div className="h-10 w-24 animate-pulse rounded-full bg-parchment" />
+              </div>
+            </div>
+          </header>
+
+          <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-7">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-5"
+                >
+                  <div className="h-12 w-12 shrink-0 animate-pulse rounded-xl bg-parchment" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3 w-20 animate-pulse rounded bg-parchment" />
+                    <div className="h-6 w-24 animate-pulse rounded bg-parchment/80" />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="h-72 animate-pulse rounded-2xl border border-border bg-surface lg:col-span-8" />
+              <div className="h-72 animate-pulse rounded-2xl border border-border bg-surface lg:col-span-4" />
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface lg:col-span-6" />
+              <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface lg:col-span-6" />
+            </div>
+          </main>
         </div>
       </div>
     );
