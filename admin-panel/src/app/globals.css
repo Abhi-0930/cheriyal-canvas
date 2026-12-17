@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --text: #3b2118;
+  --background: #f8f0e3;
+  --primary: #9b3d2f;
+  --primary-dark: #7e3024;
+  --primary-soft: #fbf0ee;
+  --secondary: #d6a64f;
+  --secondary-soft: #faf3e2;
+  --accent: #52634a;
+  --accent-soft: #eef2ec;
+
+  --surface: #fffdf9;
+  --parchment: #efe3d0;
+  --muted: #725548;
+  --border: #e2d2ba;
+}
+
+@theme inline {
+  --color-canvas: var(--background);
+  --color-surface: var(--surface);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-crimson: var(--primary);
+  --color-crimson-dark: var(--primary-dark);
+  --color-crimson-soft: var(--primary-soft);
+  --color-ochre: var(--secondary);
+  --color-ochre-soft: var(--secondary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-heading: var(--font-outfit), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.cheriyal-border-top {
+  background: repeating-linear-gradient(
+    90deg,
+    #9b3d2f 0px,
+    #9b3d2f 16px,
+    #d6a64f 16px,
+    #d6a64f 22px,
+    #52634a 22px,
+    #52634a 28px,
+    #f8f0e3 28px,
+    #f8f0e3 32px
+  );
+}
